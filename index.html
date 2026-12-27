@@ -17,7 +17,7 @@
     .btn{border:0;border-radius:6px;padding:13px 22px;font-weight:bold;cursor:pointer}.primary{background:var(--gold);color:#15120d}.secondary{background:rgba(255,255,255,.1);color:white;border:1px solid var(--line)}
     main{padding:12px 6% 70px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:34px 0 18px}.section-head h2{font-size:22px;margin:0}.section-head small{color:var(--muted)}
     .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.chip{border:1px solid var(--line);background:#111827;color:#c8cfdb;border-radius:20px;padding:8px 15px;cursor:pointer}.chip.active,.chip:hover{background:var(--gold);color:#16120c;border-color:var(--gold)}
-    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.movie{min-width:0;cursor:pointer}.poster{aspect-ratio:2/3;border-radius:9px;overflow:hidden;position:relative;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.25s}.movie:hover .poster{transform:translateY(-5px);box-shadow:0 18px 35px rgba(0,0,0,.45)}.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.25),transparent 30%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%)}.poster b{position:relative;font-size:21px;letter-spacing:1px;text-shadow:0 2px 8px #000}.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#18130c;font-size:10px;font-weight:bold;padding:5px 7px;border-radius:3px}.movie h3{font-size:14px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie p{margin:0;color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.movie{min-width:0;cursor:pointer}.poster{aspect-ratio:2/3;border-radius:9px;overflow:hidden;position:relative;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.25s}.movie:hover .poster{transform:translateY(-5px);box-shadow:0 18px 35px rgba(0,0,0,.45)}.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.25),transparent 30%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%)}.poster b{position:relative;font-size:clamp(15px,2vw,21px);letter-spacing:1px;text-shadow:0 2px 8px #000;overflow-wrap:anywhere}.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#18130c;font-size:10px;font-weight:bold;padding:5px 7px;border-radius:3px}.movie h3{font-size:14px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie p{margin:0;color:var(--muted);font-size:12px}.movie .genre-year{margin-top:5px}
     .movie .en-title{margin:0 0 4px;color:#d9b875;font-size:11px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .movie .th-title{font-size:14px;margin:7px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .movie:focus{outline:2px solid var(--gold);outline-offset:5px;border-radius:9px}
@@ -48,9 +48,14 @@
   </section>
   <main>
     <section id="movies">
-      <div class="section-head"><div><div class="eyebrow">CURATED FOR YOU</div><h2>ภาพยนตร์แนะนำ <span style="color:var(--gold);font-size:13px">TH / EN</span></h2></div><small id="count">ตัวอย่างหน้าตาเว็บไซต์</small></div>
+      <div class="section-head"><div><div class="eyebrow">CURATED FOR YOU</div><h2>ภาพยนตร์แนะนำ <span style="color:var(--gold);font-size:13px">TH / EN</span></h2></div><small id="count">20 เรื่องตัวอย่าง</small></div>
       <div class="filters" id="filters">
-        <button class="chip active" data-filter="ทั้งหมด">ทั้งหมด</button><button class="chip" data-filter="แอ็กชัน">แอ็กชัน</button><button class="chip" data-filter="ไซไฟ">ไซไฟ</button><button class="chip" data-filter="ดราม่า">ดราม่า</button><button class="chip" data-filter="แอนิเมชัน">แอนิเมชัน</button>
+        <button class="chip active" data-filter="ทั้งหมด">ทั้งหมด</button>
+        <button class="chip" data-filter="แอ็กชัน">แอ็กชัน</button>
+        <button class="chip" data-filter="ไซไฟ">ไซไฟ</button>
+        <button class="chip" data-filter="ดราม่า">ดราม่า</button>
+        <button class="chip" data-filter="ผจญภัย">ผจญภัย</button>
+        <button class="chip" data-filter="แอนิเมชัน">แอนิเมชัน</button>
       </div>
       <div class="grid" id="grid"></div>
     </section>
@@ -76,11 +81,27 @@
   <footer><span>© 2026 AOFZA 4K. All rights reserved.</span><span>ภาพยนตร์และสื่อที่นำมาแสดงต้องได้รับอนุญาตให้ใช้งาน</span></footer>
   <script>
     const movies=[
-      {title:"ดูน: ภาคสอง",english:"DUNE: PART TWO",genre:"ไซไฟ",year:"2024",mark:"DUNE",c1:"#b56c35",c2:"#202a49",story:"การเดินทางของพอล อะเทรดีส บนดาวอาร์ราคิส ดำเนินต่อท่ามกลางสงครามและชะตากรรมที่ยิ่งใหญ่"},
-      {title:"อเวนเจอร์ส: เผด็จศึก",english:"AVENGERS: ENDGAME",genre:"แอ็กชัน",year:"2019",mark:"ENDGAME",c1:"#62616b",c2:"#171b28",story:"เหล่าฮีโร่ที่เหลืออยู่รวมพลังกันเพื่อหาทางแก้ไขผลลัพธ์จากเหตุการณ์ครั้งใหญ่"},
-      {title:"อินเตอร์สเตลลาร์",english:"INTERSTELLAR",genre:"ไซไฟ",year:"2014",mark:"INTERSTELLAR",c1:"#1e6681",c2:"#17152f",story:"กลุ่มนักสำรวจเดินทางผ่านอวกาศเพื่อค้นหาความหวังและอนาคตของมนุษยชาติ"},
+      {title:"ดูน: ภาคสอง",english:"DUNE: PART TWO",genre:"ไซไฟ",year:"2024",mark:"DUNE",c1:"#b56c35",c2:"#202a49",story:"พอล อะเทรดีส เดินทางร่วมกับชาวเฟรเมนบนดาวอาร์ราคิส ท่ามกลางสงครามและคำพยากรณ์"},
+      {title:"อเวนเจอร์ส: เผด็จศึก",english:"AVENGERS: ENDGAME",genre:"แอ็กชัน",year:"2019",mark:"ENDGAME",c1:"#62616b",c2:"#171b28",story:"เหล่าฮีโร่ที่เหลืออยู่ร่วมมือกันเพื่อพลิกชะตาของจักรวาล"},
+      {title:"อินเตอร์สเตลลาร์",english:"INTERSTELLAR",genre:"ไซไฟ",year:"2014",mark:"INTERSTELLAR",c1:"#1e6681",c2:"#17152f",story:"นักบินกลุ่มหนึ่งออกเดินทางผ่านอวกาศเพื่อค้นหาบ้านใหม่ให้มนุษยชาติ"},
       {title:"โคโค่ วันอลวน วิญญาณอลเวง",english:"COCO",genre:"แอนิเมชัน",year:"2017",mark:"COCO",c1:"#9b6572",c2:"#30243b",story:"เด็กชายผู้รักเสียงดนตรีเดินทางสู่ดินแดนแห่งความตายและค้นพบความลับของครอบครัว"},
-      {title:"แบทแมน",english:"THE BATMAN",genre:"แอ็กชัน",year:"2022",mark:"THE BATMAN",c1:"#56616f",c2:"#151923",story:"บรูซ เวย์น สืบสวนคดีปริศนาในเมืองก็อตแธมและเผชิญหน้ากับเงามืดของเมือง"}
+      {title:"เดอะ แบทแมน",english:"THE BATMAN",genre:"แอ็กชัน",year:"2022",mark:"THE BATMAN",c1:"#56616f",c2:"#151923",story:"บรูซ เวย์น สืบสวนคดีปริศนาและเผชิญหน้ากับเงามืดของเมืองก็อตแธม"},
+      {title:"ท็อปกัน: มาเวอริค",english:"TOP GUN: MAVERICK",genre:"แอ็กชัน",year:"2022",mark:"TOP GUN",c1:"#4b7185",c2:"#171e2c",story:"นักบินฝีมือฉกาจกลับมาฝึกนักบินรุ่นใหม่สำหรับภารกิจที่ท้าทาย"},
+      {title:"จอห์น วิค: แรงกว่านรก 4",english:"JOHN WICK: CHAPTER 4",genre:"แอ็กชัน",year:"2023",mark:"JOHN WICK",c1:"#4c536f",c2:"#171323",story:"จอห์น วิคต่อสู้เพื่อหาหนทางหลุดพ้นจากเครือข่ายนักฆ่าทั่วโลก"},
+      {title:"สไปเดอร์แมน: ผงาดข้ามจักรวาลแมงมุม",english:"SPIDER-MAN: ACROSS THE SPIDER-VERSE",genre:"แอนิเมชัน",year:"2023",mark:"SPIDER-VERSE",c1:"#9b4e74",c2:"#172c55",story:"ไมลส์ โมราเลสออกเดินทางข้ามจักรวาลและพบเหล่าสไปเดอร์ฮีโร่มากมาย"},
+      {title:"อินเซ็ปชั่น จิตพิฆาตโลก",english:"INCEPTION",genre:"ไซไฟ",year:"2010",mark:"INCEPTION",c1:"#647b88",c2:"#20243b",story:"ทีมผู้เชี่ยวชาญแทรกซึมเข้าสู่ความฝันเพื่อทำภารกิจที่แทบเป็นไปไม่ได้"},
+      {title:"เดอะ มาร์เชียน กู้ตาย 140 ล้านไมล์",english:"THE MARTIAN",genre:"ไซไฟ",year:"2015",mark:"THE MARTIAN",c1:"#b56b42",c2:"#292b38",story:"นักบินอวกาศที่ติดอยู่บนดาวอังคารต้องใช้ความรู้เพื่อเอาชีวิตรอด"},
+      {title:"ฟอร์เรสต์ กัมพ์",english:"FORREST GUMP",genre:"ดราม่า",year:"1994",mark:"FORREST GUMP",c1:"#8a9a9a",c2:"#394b52",story:"ชายผู้มองโลกอย่างเรียบง่ายได้พบเหตุการณ์สำคัญมากมายตลอดชีวิต"},
+      {title:"เดอะ โชว์แชงค์ รีเดมชั่น",english:"THE SHAWSHANK REDEMPTION",genre:"ดราม่า",year:"1994",mark:"SHAWSHANK",c1:"#647b83",c2:"#1c2932",story:"มิตรภาพและความหวังเกิดขึ้นท่ามกลางชีวิตในเรือนจำ"},
+      {title:"ไททานิค",english:"TITANIC",genre:"ดราม่า",year:"1997",mark:"TITANIC",c1:"#47728a",c2:"#18243b",story:"เรื่องราวความรักของคนสองชนชั้นบนเรือเดินสมุทรลำยิ่งใหญ่"},
+      {title:"เดอะ ลอร์ด ออฟ เดอะ ริงส์: มหาสงครามชิงพิภพ",english:"THE LORD OF THE RINGS: THE RETURN OF THE KING",genre:"ผจญภัย",year:"2003",mark:"LORD OF THE RINGS",c1:"#9a7544",c2:"#252b2d",story:"การเดินทางครั้งสุดท้ายเพื่อทำลายแหวนและปกป้องมิดเดิลเอิร์ธ"},
+      {title:"แฮร์รี่ พอตเตอร์ กับเครื่องรางยมทูต ภาค 2",english:"HARRY POTTER AND THE DEATHLY HALLOWS: PART 2",genre:"ผจญภัย",year:"2011",mark:"HARRY POTTER",c1:"#687080",c2:"#201b2a",story:"การต่อสู้ครั้งสุดท้ายระหว่างแฮร์รี่และลอร์ดโวลเดอมอร์มาถึงจุดตัดสิน"},
+      {title:"จูราสสิค เวิลด์",english:"JURASSIC WORLD",genre:"ผจญภัย",year:"2015",mark:"JURASSIC WORLD",c1:"#497c69",c2:"#172c2d",story:"สวนสนุกไดโนเสาร์ต้องเผชิญวิกฤตเมื่อสิ่งมีชีวิตดัดแปลงหลุดออกมา"},
+      {title:"ไลอ้อนคิง",english:"THE LION KING",genre:"แอนิเมชัน",year:"2019",mark:"LION KING",c1:"#c18a48",c2:"#362b27",story:"สิงโตหนุ่มออกเดินทางเพื่อค้นหาตัวตนและทวงคืนผืนดินของตน"},
+      {title:"อินไซด์ เอาท์ 2",english:"INSIDE OUT 2",genre:"แอนิเมชัน",year:"2024",mark:"INSIDE OUT 2",c1:"#597cc0",c2:"#4b326d",story:"ไรลีย์เติบโตขึ้นพร้อมอารมณ์ใหม่ ๆ ที่เข้ามาเปลี่ยนแปลงโลกภายในใจ"},
+      {title:"พาราไซต์ ชนชั้นปรสิต",english:"PARASITE",genre:"ดราม่า",year:"2019",mark:"PARASITE",c1:"#82927c",c2:"#222d2a",story:"ครอบครัวหนึ่งค่อย ๆ แทรกซึมเข้าไปทำงานในบ้านของครอบครัวผู้มั่งคั่ง"},
+      {title:"มาดแม็กซ์: ถนนโลกันตร์",english:"MAD MAX: FURY ROAD",genre:"แอ็กชัน",year:"2015",mark:"MAD MAX",c1:"#c87943",c2:"#482c28",story:"การไล่ล่ากลางทะเลทรายสุดโหดเพื่อหนีจากผู้ปกครองเผด็จการ"},
+      {title:"พิกซาร์: วอลล์-อี",english:"WALL-E",genre:"แอนิเมชัน",year:"2008",mark:"WALL-E",c1:"#72929a",c2:"#263748",story:"หุ่นยนต์เก็บขยะตัวเล็กออกเดินทางในอวกาศและค้นพบความหมายของความรัก"}
     ];
     let filter="ทั้งหมด";
     const grid=document.getElementById("grid"),search=document.getElementById("search");
@@ -91,7 +112,7 @@
         (m.title.toLowerCase().includes(q)||m.english.toLowerCase().includes(q)||m.genre.toLowerCase().includes(q)));
       grid.innerHTML=shown.length?shown.map(m=>`<article class="movie" tabindex="0" role="button" data-title="${m.english}">
         <div class="poster" style="--c1:${m.c1};--c2:${m.c2}"><span class="tag">4K STYLE</span><b>${m.mark}</b></div>
-        <p class="en-title">${m.english}</p><h3 class="th-title">${m.title}</h3><p>${m.genre} · ${m.year}</p></article>`).join(""):'<div class="empty">ไม่พบรายการที่ค้นหา</div>';
+        <p class="en-title">${m.english}</p><h3 class="th-title">${m.title}</h3><p class="genre-year">${m.genre} · ${m.year}</p></article>`).join(""):'<div class="empty">ไม่พบรายการที่ค้นหา</div>';
       document.getElementById("count").textContent=`${shown.length} รายการตัวอย่าง`;
     }
     function openMovie(movie){
