@@ -17,14 +17,14 @@
     .btn{border:0;border-radius:6px;padding:13px 22px;font-weight:bold;cursor:pointer}.primary{background:var(--gold);color:#15120d}.secondary{background:rgba(255,255,255,.1);color:white;border:1px solid var(--line)}
     main{padding:12px 6% 70px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:34px 0 18px}.section-head h2{font-size:22px;margin:0}.section-head small{color:var(--muted)}
     .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.chip{border:1px solid var(--line);background:#111827;color:#c8cfdb;border-radius:20px;padding:8px 15px;cursor:pointer}.chip.active,.chip:hover{background:var(--gold);color:#16120c;border-color:var(--gold)}
-    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.movie{min-width:0;cursor:pointer}.poster{aspect-ratio:2/3;border-radius:9px;overflow:hidden;position:relative;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.25s}.movie:hover .poster{transform:translateY(-5px);box-shadow:0 18px 35px rgba(0,0,0,.45)}.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.25),transparent 30%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%)}.poster b{position:relative;font-size:clamp(15px,2vw,21px);letter-spacing:1px;text-shadow:0 2px 8px #000;overflow-wrap:anywhere}.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#18130c;font-size:10px;font-weight:bold;padding:5px 7px;border-radius:3px}.movie h3{font-size:14px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie p{margin:0;color:var(--muted);font-size:12px}.movie .genre-year{margin-top:5px}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.movie{min-width:0;cursor:pointer}.poster{aspect-ratio:2/3;border-radius:9px;overflow:hidden;position:relative;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.25s}.movie:hover .poster{transform:translateY(-5px);box-shadow:0 18px 35px rgba(0,0,0,.45)}.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.12),transparent 30%),linear-gradient(0deg,rgba(0,0,0,.82),transparent 65%);pointer-events:none}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.poster.has-image{background:#151923}.poster.has-image:before{z-index:1}.poster b{z-index:2}.poster b{position:relative;font-size:clamp(15px,2vw,21px);letter-spacing:1px;text-shadow:0 2px 8px #000;overflow-wrap:anywhere}.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#18130c;font-size:10px;font-weight:bold;padding:5px 7px;border-radius:3px}.movie h3{font-size:14px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie p{margin:0;color:var(--muted);font-size:12px}.movie .genre-year{margin-top:5px}
     .movie .en-title{margin:0 0 4px;color:#d9b875;font-size:11px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .movie .th-title{font-size:14px;margin:7px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .movie:focus{outline:2px solid var(--gold);outline-offset:5px;border-radius:9px}
     .empty{border:1px dashed #394355;padding:28px;border-radius:10px;color:var(--muted);text-align:center;grid-column:1/-1}
     .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
     .modal.open{display:flex}.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:#111827;border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
-    .modal-poster{height:170px;border-radius:9px;margin-bottom:18px;background:linear-gradient(120deg,var(--c1),var(--c2));display:flex;align-items:end;padding:18px;font-size:27px;font-weight:900;letter-spacing:2px}
+    .modal-poster{height:260px;border-radius:9px;margin-bottom:18px;background:linear-gradient(120deg,var(--c1),var(--c2));display:flex;align-items:end;padding:18px;font-size:27px;font-weight:900;letter-spacing:2px;position:relative;overflow:hidden;background-size:cover;background-position:center}.modal-poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%)}.modal-poster span{position:relative;z-index:1}
     .modal h2{margin:5px 0}.modal .english{color:var(--gold);margin:0 0 12px}.modal p{color:#c1cad8;line-height:1.7}.close-modal{position:absolute;right:14px;top:14px;border:0;border-radius:50%;width:36px;height:36px;background:#080b12;color:white;font-size:22px;cursor:pointer}
     .banner{margin-top:55px;padding:28px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(110deg,#171e2b,#211d19);display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h2{margin:0 0 7px}.banner p{margin:0;color:var(--muted);font-size:14px}
     footer{padding:28px 6%;border-top:1px solid var(--line);color:#8490a3;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
@@ -81,8 +81,8 @@
   <footer><span>© 2026 AOFZA 4K. All rights reserved.</span><span>ภาพยนตร์และสื่อที่นำมาแสดงต้องได้รับอนุญาตให้ใช้งาน</span></footer>
   <script>
     const movies=[
-      {title:"ดูน: ภาคสอง",english:"DUNE: PART TWO",genre:"ไซไฟ",year:"2024",mark:"DUNE",c1:"#b56c35",c2:"#202a49",story:"พอล อะเทรดีส เดินทางร่วมกับชาวเฟรเมนบนดาวอาร์ราคิส ท่ามกลางสงครามและคำพยากรณ์"},
-      {title:"อเวนเจอร์ส: เผด็จศึก",english:"AVENGERS: ENDGAME",genre:"แอ็กชัน",year:"2019",mark:"ENDGAME",c1:"#62616b",c2:"#171b28",story:"เหล่าฮีโร่ที่เหลืออยู่ร่วมมือกันเพื่อพลิกชะตาของจักรวาล"},
+      {title:"ดูน: ภาคสอง",english:"DUNE: PART TWO",genre:"ไซไฟ",year:"2024",mark:"DUNE",poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",c1:"#b56c35",c2:"#202a49",story:"พอล อะเทรดีส เดินทางร่วมกับชาวเฟรเมนบนดาวอาร์ราคิส ท่ามกลางสงครามและคำพยากรณ์"},
+      {title:"อเวนเจอร์ส: เผด็จศึก",english:"AVENGERS: ENDGAME",genre:"แอ็กชัน",year:"2019",mark:"ENDGAME",poster:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",c1:"#62616b",c2:"#171b28",story:"เหล่าฮีโร่ที่เหลืออยู่ร่วมมือกันเพื่อพลิกชะตาของจักรวาล"},
       {title:"อินเตอร์สเตลลาร์",english:"INTERSTELLAR",genre:"ไซไฟ",year:"2014",mark:"INTERSTELLAR",c1:"#1e6681",c2:"#17152f",story:"นักบินกลุ่มหนึ่งออกเดินทางผ่านอวกาศเพื่อค้นหาบ้านใหม่ให้มนุษยชาติ"},
       {title:"โคโค่ วันอลวน วิญญาณอลเวง",english:"COCO",genre:"แอนิเมชัน",year:"2017",mark:"COCO",c1:"#9b6572",c2:"#30243b",story:"เด็กชายผู้รักเสียงดนตรีเดินทางสู่ดินแดนแห่งความตายและค้นพบความลับของครอบครัว"},
       {title:"เดอะ แบทแมน",english:"THE BATMAN",genre:"แอ็กชัน",year:"2022",mark:"THE BATMAN",c1:"#56616f",c2:"#151923",story:"บรูซ เวย์น สืบสวนคดีปริศนาและเผชิญหน้ากับเงามืดของเมืองก็อตแธม"},
@@ -111,14 +111,15 @@
       const shown=movies.filter(m=>(filter==="ทั้งหมด"||m.genre===filter)&&
         (m.title.toLowerCase().includes(q)||m.english.toLowerCase().includes(q)||m.genre.toLowerCase().includes(q)));
       grid.innerHTML=shown.length?shown.map(m=>`<article class="movie" tabindex="0" role="button" data-title="${m.english}">
-        <div class="poster" style="--c1:${m.c1};--c2:${m.c2}"><span class="tag">4K STYLE</span><b>${m.mark}</b></div>
+        <div class="poster ${m.poster?"has-image":""}" style="--c1:${m.c1};--c2:${m.c2}">${m.poster?`<img src="${m.poster}" alt="โปสเตอร์ ${m.title}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-image')">`:""}<span class="tag">4K STYLE</span><b>${m.mark}</b></div>
         <p class="en-title">${m.english}</p><h3 class="th-title">${m.title}</h3><p class="genre-year">${m.genre} · ${m.year}</p></article>`).join(""):'<div class="empty">ไม่พบรายการที่ค้นหา</div>';
       document.getElementById("count").textContent=`${shown.length} รายการตัวอย่าง`;
     }
     function openMovie(movie){
-      document.getElementById("modalPoster").textContent=movie.mark;
+      document.getElementById("modalPoster").innerHTML=movie.poster?`<span>${movie.mark}</span>`:`<span>${movie.mark}</span>`;
       document.getElementById("modalPoster").style.setProperty("--c1",movie.c1);
       document.getElementById("modalPoster").style.setProperty("--c2",movie.c2);
+      document.getElementById("modalPoster").style.backgroundImage=movie.poster?`linear-gradient(0deg,rgba(0,0,0,.65),transparent),url("${movie.poster}")`:`linear-gradient(120deg,${movie.c1},${movie.c2})`;
       document.getElementById("modalEnglish").textContent=movie.english;
       document.getElementById("modalThai").textContent=movie.title;
       document.getElementById("modalMeta").textContent=`${movie.genre} · ${movie.year}`;
