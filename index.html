@@ -133,5 +133,162 @@
     document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
     search.addEventListener("input",render);render();
   </script>
+  
+  <script type="module">
+import {
+  searchMovies,
+  getMovieVideos
+} from "./movie-api.js";
+
+const section = document.createElement("section");
+section.id = "aofza-movie-api";
+
+section.innerHTML = `
+<style>
+#aofza-movie-api {
+  background:#080b12;
+  color:white;
+  padding:25px 5%;
+  font-family:Arial,sans-serif;
+}
+#aofza-movie-api input {
+  width:70%;
+  padding:13px;
+  background:#171e2b;
+  color:white;
+  border:1px solid #444;
+  border-radius:8px;
+}
+#aofza-movie-api button {
+  padding:12px;
+  background:#e50914;
+  color:white;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+}
+#aofza-results {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+.aofza-card {
+  background:#171e2b;
+  padding:8px;
+  border-radius:9px;
+}
+.aofza-card img {
+  width:100%;
+  aspect-ratio:2/3;
+  object-fit:cover;
+}
+.aofza-card h3 {
+  font-size:14px;
+}
+#aofza-player {
+  width:100%;
+  margin-top:20px;
+}
+#aofza-player video {
+  width:100%;
+}
+</style>
+
+<h2>🎬 AOFZA 4K MOVIE API</h2>
+<p>ค้นหาภาพยนตร์จาก Internet Archive</p>
+
+<form id="aofza-form">
+  <input id="aofza-query"
+    placeholder="ค้นหาชื่อหนัง..." />
+  <button type="submit">ค้นหา</button>
+</form>
+
+<p id="aofza-status"></p>
+<div id="aofza-results"></div>
+<div id="aofza-player"></div>
+`;
+
+document.body.appendChild(section);
+
+const form = section.querySelector("#aofza-form");
+const results = section.querySelector("#aofza-results");
+const status = section.querySelector("#aofza-status");
+const player = section.querySelector("#aofza-player");
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const query = section.querySelector("#aofza-query").value;
+
+  status.textContent = "กำลังค้นหาภาพยนตร์...";
+  results.replaceChildren();
+  player.replaceChildren();
+
+  try {
+    const movies = await searchMovies(query);
+
+    status.textContent =
+      `พบภาพยนตร์ ${movies.length} รายการ`;
+
+    movies.forEach(movie => {
+      const card = document.createElement("article");
+      card.className = "aofza-card";
+
+      const image = document.createElement("img");
+      image.src = movie.poster;
+      image.alt = movie.title;
+      image.loading = "lazy";
+
+      const title = document.createElement("h3");
+      title.textContent = movie.title;
+
+      const button = document.createElement("button");
+      button.textContent = "ดูรายละเอียด / เล่น";
+
+      button.addEventListener("click", async () => {
+        player.replaceChildren();
+        const message = document.createElement("p");
+        message.textContent = "กำลังตรวจสอบวิดีโอ...";
+        player.append(message);
+
+        try {
+          const videos = await getMovieVideos(movie.id);
+          const video = videos.find(v =>
+            v.url && /\.(mp4|m4v)$/i.test(v.name)
+          );
+
+          if (!video) {
+            message.textContent =
+              "ไม่พบไฟล์ MP4 ที่รองรับในรายการนี้";
+            return;
+          }
+
+          message.textContent =
+            "ตรวจสอบสิทธิ์การรับชมก่อนเล่นวิดีโอ";
+
+          const element = document.createElement("video");
+          element.controls = true;
+          element.playsInline = true;
+          element.src = video.url;
+
+          player.replaceChildren(element);
+        } catch (error) {
+          message.textContent =
+            "ไม่สามารถโหลดวิดีโอได้";
+        }
+      });
+
+      card.append(image, title, button);
+      results.append(card);
+    });
+
+  } catch (error) {
+    status.textContent =
+      "เกิดข้อผิดพลาดในการค้นหา กรุณาลองใหม่";
+  }
+});
+</script>
+
 </body>
 </html>
